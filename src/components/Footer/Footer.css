@@ -1,0 +1,219 @@
+/* ==========================================================================
+   DAR AL MAGHRIB — Footer Section (Pure CSS)
+   Dark green background with burnished gold & warm cream details
+   ========================================================================== */
+
+.dam-footer {
+  background-color: var(--color-green-950, #081810);
+  color: rgba(247, 242, 231, 0.82);
+  padding-top: 4.5rem;
+  padding-bottom: 2.25rem;
+  border-top: 1px solid rgba(216, 181, 102, 0.28);
+}
+
+.dam-footer__grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.75fr 1.1fr 0.95fr;
+  gap: 2.5rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid rgba(216, 181, 102, 0.16);
+}
+
+/* Column 1 — Brand */
+.dam-footer__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  color: var(--color-cream-50, #fcfaf5);
+}
+
+.dam-footer__emblem {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(216, 181, 102, 0.65);
+  background: rgba(216, 181, 102, 0.1);
+  color: var(--color-gold-300, #ebd193);
+  display: grid;
+  place-items: center;
+  font-size: 0.95rem;
+}
+
+.dam-footer__logo strong {
+  font-family: var(--font-display, 'Cormorant Garamond', Georgia, serif);
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--color-cream-50, #fcfaf5);
+}
+
+.dam-footer__headline {
+  font-family: var(--font-display, 'Cormorant Garamond', Georgia, serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-gold-300, #ebd193);
+  margin-bottom: 0.25rem;
+}
+
+.dam-footer__tagline {
+  font-size: 0.92rem;
+  color: rgba(247, 242, 231, 0.74);
+  margin-bottom: 1.4rem;
+}
+
+.dam-footer__socials {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.dam-footer__social-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(216, 181, 102, 0.35);
+  background: rgba(216, 181, 102, 0.08);
+  color: var(--color-gold-300, #ebd193);
+  display: grid;
+  place-items: center;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.dam-footer__social-btn:hover {
+  background: var(--color-gold-400, #d8b566);
+  border-color: var(--color-gold-400, #d8b566);
+  color: var(--color-green-950, #081810);
+  transform: translateY(-2px);
+}
+
+/* Headings & Lists */
+.dam-footer__heading {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-gold-400, #d8b566);
+  margin-bottom: 1.2rem;
+}
+
+.dam-footer__links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.dam-footer__link {
+  font-size: 0.92rem;
+  color: rgba(247, 242, 231, 0.8);
+  transition: color 0.22s ease, transform 0.22s ease;
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+}
+
+.dam-footer__link:hover {
+  color: var(--color-gold-300, #ebd193);
+  transform: translateX(4px);
+}
+
+.dam-footer__info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  font-size: 0.9rem;
+}
+
+.dam-footer__info-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.dam-footer__info-list svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+  color: var(--color-gold-400, #d8b566);
+}
+
+/* Column 4 — Opening Hours */
+.dam-footer__hours-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin-bottom: 0.9rem;
+}
+
+.dam-footer__hours-row svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+  color: var(--color-gold-400, #d8b566);
+}
+
+.dam-footer__hours-row strong {
+  display: block;
+  font-size: 0.94rem;
+  color: var(--color-cream-50, #fcfaf5);
+  margin-bottom: 0.15rem;
+}
+
+.dam-footer__hours-row p {
+  font-size: 0.92rem;
+  color: var(--color-gold-300, #ebd193);
+  font-weight: 500;
+}
+
+.dam-footer__demo-caption {
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: rgba(247, 242, 231, 0.58);
+}
+
+/* Bottom Bar */
+.dam-footer__bottom {
+  padding-top: 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.84rem;
+  color: rgba(247, 242, 231, 0.64);
+}
+
+.dam-footer__origin {
+  font-size: 0.74rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-gold-400, #d8b566);
+}
+
+/* Tablet & Mobile Responsive */
+@media (max-width: 980px) {
+  .dam-footer__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.25rem;
+  }
+}
+
+@media (max-width: 580px) {
+  .dam-footer {
+    padding-top: 3.5rem;
+  }
+
+  .dam-footer__grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .dam-footer__bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+}

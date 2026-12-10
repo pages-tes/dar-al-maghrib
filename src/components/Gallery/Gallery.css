@@ -1,0 +1,400 @@
+/* ==========================================================================
+   DAR AL MAGHRIB — Gallery Section & Lightbox (Pure CSS)
+   Cream background with dark green & burnished gold details
+   ========================================================================== */
+
+.dam-gallery {
+  background-color: var(--color-cream-100, #f7f2e7);
+  color: var(--color-ink-900, #102018);
+  overflow: hidden;
+}
+
+/* Asymmetrical Masonry Grid */
+.dam-gallery__masonry {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 270px;
+  grid-auto-flow: dense;
+  gap: 1.35rem;
+}
+
+.dam-gallery__card {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  padding: 0;
+  text-align: left;
+  background-color: var(--color-green-900, #0d2419);
+  border: 1px solid rgba(197, 155, 67, 0.34);
+  box-shadow: 0 12px 30px rgba(8, 24, 16, 0.1);
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dam-gallery__card:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-gold-400, #d8b566);
+  box-shadow: 0 22px 48px rgba(8, 24, 16, 0.18);
+}
+
+.dam-gallery__card--wide {
+  grid-column: span 2;
+}
+
+.dam-gallery__card--tall {
+  grid-row: span 2;
+}
+
+.dam-gallery__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dam-gallery__card:hover .dam-gallery__image {
+  transform: scale(1.07);
+}
+
+.dam-gallery__overlay {
+  position: absolute;
+  inset: 0;
+  padding: 1.35rem;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 24, 16, 0.24) 0%,
+    rgba(8, 24, 16, 0.2) 42%,
+    rgba(8, 24, 16, 0.9) 100%
+  );
+  opacity: 0;
+  transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dam-gallery__card:hover .dam-gallery__overlay,
+.dam-gallery__card:focus-visible .dam-gallery__overlay {
+  opacity: 1;
+}
+
+.dam-gallery__category {
+  justify-self: start;
+  padding: 0.32rem 0.78rem;
+  border-radius: 999px;
+  background: rgba(8, 24, 16, 0.8);
+  border: 1px solid rgba(216, 181, 102, 0.48);
+  color: var(--color-gold-300, #ebd193);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.dam-gallery__zoom {
+  justify-self: end;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(216, 181, 102, 0.22);
+  border: 1px solid rgba(216, 181, 102, 0.6);
+  color: var(--color-gold-300, #ebd193);
+  display: grid;
+  place-items: center;
+  transition: transform 0.28s ease, background-color 0.28s ease;
+}
+
+.dam-gallery__card:hover .dam-gallery__zoom {
+  transform: scale(1.06);
+  background: rgba(216, 181, 102, 0.34);
+}
+
+.dam-gallery__caption {
+  grid-column: 1 / -1;
+  align-self: end;
+  transform: translateY(8px);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dam-gallery__card:hover .dam-gallery__caption {
+  transform: translateY(0);
+}
+
+.dam-gallery__caption h3 {
+  font-family: var(--font-display, 'Cormorant Garamond', Georgia, serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--color-cream-50, #fcfaf5);
+  margin-bottom: 0.25rem;
+}
+
+.dam-gallery__caption p {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: rgba(247, 242, 231, 0.84);
+  max-width: 48ch;
+}
+
+/* Lightbox Modal */
+.dam-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 220;
+  background: rgba(6, 18, 12, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  animation: lightboxBackdropIn 0.26s ease forwards;
+}
+
+.dam-lightbox.is-closing {
+  animation: lightboxBackdropOut 0.24s ease forwards;
+}
+
+.dam-lightbox__dialog {
+  position: relative;
+  width: min(100%, 920px);
+  background: var(--color-green-900, #0d2419);
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(216, 181, 102, 0.48);
+  box-shadow: 0 32px 72px rgba(0, 0, 0, 0.48);
+  animation: lightboxDialogIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.dam-lightbox__dialog.is-closing {
+  animation: lightboxDialogOut 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.dam-lightbox__close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 4;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(8, 24, 16, 0.84);
+  border: 1px solid rgba(216, 181, 102, 0.52);
+  color: var(--color-gold-300, #ebd193);
+  display: grid;
+  place-items: center;
+  transition: background-color 0.22s ease, transform 0.22s ease;
+}
+
+.dam-lightbox__close:hover {
+  background: var(--color-gold-500, #c59b43);
+  color: var(--color-green-950, #081810);
+  transform: rotate(90deg);
+}
+
+.dam-lightbox__stage {
+  position: relative;
+  background-color: var(--color-green-950, #081810);
+  display: grid;
+  place-items: center;
+}
+
+.dam-lightbox__img {
+  width: 100%;
+  height: min(65vh, 560px);
+  object-fit: cover;
+  animation: lightboxImageSwap 0.32s ease;
+}
+
+.dam-lightbox__nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(8, 24, 16, 0.78);
+  border: 1px solid rgba(216, 181, 102, 0.5);
+  color: var(--color-gold-300, #ebd193);
+  display: grid;
+  place-items: center;
+  backdrop-filter: blur(6px);
+  transition:
+    background-color 0.22s ease,
+    color 0.22s ease,
+    transform 0.22s ease;
+}
+
+.dam-lightbox__nav:hover {
+  background: linear-gradient(
+    135deg,
+    var(--color-gold-300, #ebd193),
+    var(--color-gold-500, #c59b43)
+  );
+  color: var(--color-green-950, #081810);
+  transform: translateY(-50%) scale(1.06);
+}
+
+.dam-lightbox__nav--prev {
+  left: 1rem;
+}
+
+.dam-lightbox__nav--next {
+  right: 1rem;
+}
+
+.dam-lightbox__footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.35rem 1.85rem;
+  border-top: 1px solid rgba(216, 181, 102, 0.2);
+}
+
+.dam-lightbox__eyebrow {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-gold-400, #d8b566);
+  margin-bottom: 0.25rem;
+}
+
+.dam-lightbox__title {
+  font-family: var(--font-display, 'Cormorant Garamond', Georgia, serif);
+  font-size: 1.65rem;
+  color: var(--color-cream-50, #fcfaf5);
+  margin-bottom: 0.2rem;
+}
+
+.dam-lightbox__caption {
+  font-size: 0.92rem;
+  color: rgba(247, 242, 231, 0.78);
+}
+
+.dam-lightbox__counter {
+  flex-shrink: 0;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(216, 181, 102, 0.35);
+  background: rgba(216, 181, 102, 0.1);
+  color: var(--color-gold-300, #ebd193);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+@keyframes lightboxBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes lightboxBackdropOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes lightboxDialogIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes lightboxDialogOut {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+}
+
+@keyframes lightboxImageSwap {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Tablet & Mobile Responsive */
+@media (max-width: 960px) {
+  .dam-gallery__masonry {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 240px;
+  }
+
+  .dam-gallery__card--wide {
+    grid-column: span 2;
+  }
+
+  .dam-gallery__card--tall {
+    grid-row: span 1;
+  }
+}
+
+@media (max-width: 600px) {
+  .dam-gallery__masonry {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 240px;
+  }
+
+  .dam-gallery__card--wide {
+    grid-column: span 1;
+  }
+
+  .dam-gallery__overlay {
+    opacity: 1;
+  }
+
+  .dam-gallery__caption {
+    transform: translateY(0);
+  }
+
+  .dam-lightbox {
+    padding: 0.85rem;
+  }
+
+  .dam-lightbox__img {
+    height: 48vh;
+  }
+
+  .dam-lightbox__nav {
+    width: 44px;
+    height: 44px;
+  }
+
+  .dam-lightbox__nav--prev {
+    left: 0.55rem;
+  }
+
+  .dam-lightbox__nav--next {
+    right: 0.55rem;
+  }
+
+  .dam-lightbox__footer {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.1rem 1.25rem;
+  }
+}

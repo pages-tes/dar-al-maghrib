@@ -1,0 +1,396 @@
+/* ==========================================================================
+   DAR AL MAGHRIB — Contact & Reservation Section (Pure CSS)
+   Dark green background with burnished gold & warm cream details
+   ========================================================================== */
+
+.dam-contact {
+  background-color: var(--color-green-900, #0d2419);
+  color: var(--color-cream-100, #f7f2e7);
+  overflow: hidden;
+}
+
+.dam-contact__grid {
+  display: grid;
+  grid-template-columns: 0.96fr 1.04fr;
+  gap: 2.25rem;
+  align-items: stretch;
+}
+
+.dam-contact__panel {
+  border-radius: 20px;
+  padding: clamp(1.25rem, 4vw, 2.75rem);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Left Panel — Contact Information */
+.dam-contact__panel--info {
+  background: linear-gradient(
+    160deg,
+    rgba(19, 49, 34, 0.92),
+    rgba(8, 24, 16, 0.95)
+  );
+  border: 1px solid rgba(216, 181, 102, 0.3);
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.32);
+}
+
+/* Right Panel — Reservation Form */
+.dam-contact__panel--form {
+  background-color: var(--color-cream-50, #fcfaf5);
+  color: var(--color-ink-900, #102018);
+  border: 1px solid rgba(216, 181, 102, 0.48);
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.34);
+}
+
+.dam-contact__panel-head {
+  margin-bottom: 1.75rem;
+}
+
+.dam-contact__tag {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  color: var(--color-gold-300, #ebd193);
+  border: 1px solid rgba(216, 181, 102, 0.38);
+  background: rgba(216, 181, 102, 0.1);
+  margin-bottom: 0.85rem;
+}
+
+.dam-contact__tag--light {
+  color: var(--color-gold-600, #a67f2e);
+  border-color: rgba(197, 155, 67, 0.45);
+  background: rgba(197, 155, 67, 0.12);
+}
+
+.dam-contact__panel-title {
+  font-family: var(--font-display, 'Cormorant Garamond', Georgia, serif);
+  font-size: clamp(1.95rem, 3.2vw, 2.55rem);
+  font-weight: 600;
+  color: var(--color-cream-50, #fcfaf5);
+  margin-bottom: 0.55rem;
+}
+
+.dam-contact__panel-title--dark {
+  color: var(--color-green-900, #0d2419);
+}
+
+.dam-contact__lead {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: rgba(247, 242, 231, 0.8);
+}
+
+.dam-contact__lead--dark {
+  color: var(--color-ink-700, #36493e);
+}
+
+/* Contact Details List */
+.dam-contact__details {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  margin-bottom: 1.75rem;
+}
+
+.dam-contact__detail {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.95rem;
+}
+
+.dam-contact__icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(216, 181, 102, 0.12);
+  border: 1px solid rgba(216, 181, 102, 0.35);
+  color: var(--color-gold-300, #ebd193);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.dam-contact__detail strong {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-gold-300, #ebd193);
+  margin-bottom: 0.12rem;
+}
+
+.dam-contact__detail p {
+  font-size: 0.96rem;
+  color: var(--color-cream-100, #f7f2e7);
+  overflow-wrap: anywhere;
+}
+
+/* Google Maps Placeholder */
+.dam-contact__map-box {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(216, 181, 102, 0.28);
+  background: rgba(8, 24, 16, 0.72);
+  margin-bottom: 1.5rem;
+}
+
+.dam-contact__map-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 1rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-gold-300, #ebd193);
+  border-bottom: 1px solid rgba(216, 181, 102, 0.18);
+}
+
+.dam-contact__map-badge {
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(216, 181, 102, 0.16);
+  font-size: 0.64rem;
+}
+
+.dam-contact__map-canvas {
+  height: 185px;
+  background: var(--color-green-800, #133122);
+}
+
+.dam-contact__map-canvas iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  filter: sepia(15%) saturate(85%) contrast(98%);
+}
+
+.dam-contact__map-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 1rem;
+  font-size: 0.8rem;
+  color: rgba(247, 242, 231, 0.76);
+}
+
+.dam-contact__map-footer a {
+  color: var(--color-gold-300, #ebd193);
+  font-weight: 600;
+  white-space: nowrap;
+  transition: opacity 0.2s ease;
+}
+
+.dam-contact__map-footer a:hover {
+  opacity: 0.8;
+}
+
+/* WhatsApp Button */
+.dam-contact__whatsapp-wrap {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.dam-contact__whatsapp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 0.95rem 1.6rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #25d366, #1da851);
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 0 12px 26px rgba(29, 168, 81, 0.28);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.dam-contact__whatsapp-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px rgba(29, 168, 81, 0.4);
+}
+
+.dam-contact__demo-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  font-size: 0.76rem;
+  line-height: 1.5;
+  color: rgba(247, 242, 231, 0.68);
+}
+
+.dam-contact__demo-note svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--color-gold-400, #d8b566);
+}
+
+/* Reservation Form */
+.dam-contact__form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+}
+
+.dam-contact__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.dam-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.dam-form-group label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--color-green-900, #0d2419);
+}
+
+.dam-form-group input,
+.dam-form-group select,
+.dam-form-group textarea {
+  width: 100%;
+  padding: 0.78rem 0.95rem;
+  border-radius: 8px;
+  border: 1px solid rgba(13, 36, 25, 0.18);
+  background-color: var(--color-white, #ffffff);
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.92rem;
+  color: var(--color-ink-900, #102018);
+  transition: border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.dam-form-group input:focus,
+.dam-form-group select:focus,
+.dam-form-group textarea:focus {
+  outline: none;
+  border-color: var(--color-gold-500, #c59b43);
+  box-shadow: 0 0 0 3px rgba(197, 155, 67, 0.2);
+}
+
+.dam-form-group input[aria-invalid='true'],
+.dam-form-group select[aria-invalid='true'] {
+  border-color: #b42318;
+  background-color: #fffbfa;
+}
+
+.dam-field-error {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #b42318;
+}
+
+.dam-contact__submit {
+  width: 100%;
+  margin-top: 0.35rem;
+}
+
+.dam-contact__form-disclaimer {
+  font-size: 0.76rem;
+  line-height: 1.5;
+  color: var(--color-ink-500, #5c6d63);
+  text-align: center;
+}
+
+/* Success State */
+.dam-contact__success {
+  margin-block: auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1rem 0.25rem;
+  animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dam-contact__success-icon {
+  color: var(--color-green-700, #1b4330);
+}
+
+.dam-contact__success-title {
+  font-family: var(--font-display, 'Cormorant Garamond', Georgia, serif);
+  font-size: 2rem;
+  color: var(--color-green-900, #0d2419);
+}
+
+.dam-contact__success-copy {
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--color-ink-700, #36493e);
+  max-width: 44ch;
+}
+
+.dam-contact__summary-card {
+  width: 100%;
+  text-align: left;
+  background-color: var(--color-cream-100, #f7f2e7);
+  border: 1px solid rgba(197, 155, 67, 0.35);
+  border-radius: 12px;
+  padding: 1.1rem 1.25rem;
+  display: grid;
+  gap: 0.75rem;
+  margin-block: 0.4rem;
+}
+
+.dam-contact__summary-card dt {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-gold-600, #a67f2e);
+}
+
+.dam-contact__summary-card dd {
+  font-size: 0.92rem;
+  color: var(--color-green-900, #0d2419);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.dam-contact__success-actions {
+  margin-top: 0.4rem;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 960px) {
+  .dam-contact__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 580px) {
+  .dam-contact__row {
+    grid-template-columns: 1fr;
+  }
+
+  .dam-contact__map-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

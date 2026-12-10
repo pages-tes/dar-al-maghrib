@@ -1,0 +1,138 @@
+/* ==========================================================================
+   DAR AL MAGHRIB — Digital Menu Section (Pure CSS)
+   Cream background with dark green & burnished gold details
+   ========================================================================== */
+
+.dam-menu {
+  background-color: var(--color-cream-100, #f7f2e7);
+  color: var(--color-ink-900, #102018);
+  overflow: hidden;
+}
+
+/* Category Navigation */
+.dam-menu__nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.dam-menu__tab {
+  position: relative;
+  padding: 0.78rem 1.55rem;
+  border-radius: 999px;
+  background-color: var(--color-white, #ffffff);
+  border: 1px solid rgba(13, 36, 25, 0.16);
+  color: var(--color-green-900, #0d2419);
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 0 4px 12px rgba(8, 24, 16, 0.04);
+  transition:
+    background-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dam-menu__tab:hover {
+  border-color: var(--color-gold-500, #c59b43);
+  color: var(--color-green-800, #133122);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(197, 155, 67, 0.16);
+}
+
+.dam-menu__tab.is-active {
+  background: linear-gradient(
+    135deg,
+    var(--color-green-900, #0d2419),
+    var(--color-green-800, #133122)
+  );
+  border-color: var(--color-gold-500, #c59b43);
+  color: var(--color-gold-300, #ebd193);
+  box-shadow: 0 12px 26px rgba(13, 36, 25, 0.22);
+}
+
+/* Active Category Info Bar */
+.dam-menu__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  padding-bottom: 1.15rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid rgba(197, 155, 67, 0.3);
+}
+
+.dam-menu__summary-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-display, 'Cormorant Garamond', Georgia, serif);
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: var(--color-green-900, #0d2419);
+}
+
+.dam-menu__summary-label svg {
+  color: var(--color-gold-500, #c59b43);
+}
+
+.dam-menu__summary-count {
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-gold-600, #a67f2e);
+}
+
+/* Menu Cards Grid */
+.dam-menu__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.75rem;
+  animation: menuGridFade 0.35s ease;
+}
+
+@keyframes menuGridFade {
+  from {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1024px) {
+  .dam-menu__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .dam-menu__nav {
+    gap: 0.55rem;
+  }
+
+  .dam-menu__tab {
+    min-height: 44px;
+    padding: 0.65rem 1.1rem;
+    font-size: 0.72rem;
+  }
+
+  .dam-menu__summary {
+    margin-bottom: 1.5rem;
+  }
+
+  .dam-menu__grid {
+    grid-template-columns: 1fr;
+    gap: 1.35rem;
+  }
+}

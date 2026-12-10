@@ -1,0 +1,84 @@
+.dz-section-header {
+  max-width: 680px;
+  margin-bottom: clamp(2.5rem, 5vw, 3.75rem);
+}
+
+.dz-section-header--center {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.dz-section-header--left {
+  text-align: left;
+}
+
+.dz-section-header__eyebrow {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--color-gold-500);
+  margin-bottom: 0.75rem;
+}
+
+.dz-section-header--dark .dz-section-header__eyebrow {
+  color: var(--color-gold-400);
+}
+
+.dz-section-header__title {
+  font-size: clamp(2.1rem, 4.2vw, 3.35rem);
+  font-weight: 600;
+  color: var(--color-green-900);
+  margin-bottom: 1.1rem;
+}
+
+.dz-section-header--dark .dz-section-header__title {
+  color: var(--color-cream-100);
+}
+
+.dz-section-header__ornament {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 1.15rem;
+}
+
+.dz-section-header--center .dz-section-header__ornament {
+  justify-content: center;
+}
+
+.dz-section-header__line {
+  width: 48px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-gold-500), transparent);
+}
+
+.dz-section-header--left .dz-section-header__line:first-child {
+  width: 0;
+  display: none;
+}
+
+.dz-section-header--left .dz-section-header__line:last-child {
+  width: 68px;
+  background: linear-gradient(90deg, var(--color-gold-500), transparent);
+}
+
+.dz-section-header__diamond {
+  width: 8px;
+  height: 8px;
+  background-color: var(--color-gold-500);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+.dz-section-header__subtitle {
+  font-size: 1.02rem;
+  color: var(--color-ink-700);
+  line-height: 1.75;
+}
+
+.dz-section-header--dark .dz-section-header__subtitle {
+  color: rgba(247, 242, 231, 0.78);
+}
