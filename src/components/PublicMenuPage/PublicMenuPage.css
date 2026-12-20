@@ -1,0 +1,159 @@
+.dam-public-menu {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-cream-100, #f7f2e7);
+}
+
+.dam-public-menu__header {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: rgba(8, 24, 16, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(216, 181, 102, 0.28);
+  padding-block: 0.9rem;
+}
+
+.dam-public-menu__header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.dam-public-menu__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--color-cream-50, #fcfaf5);
+}
+
+.dam-public-menu__emblem {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(216, 181, 102, 0.65);
+  background: rgba(216, 181, 102, 0.12);
+  color: var(--color-gold-300, #ebd193);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.dam-public-menu__brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.12;
+}
+
+.dam-public-menu__brand-text strong {
+  font-family: var(--font-display, 'Cormorant Garamond', Georgia, serif);
+  font-size: 1.25rem;
+  letter-spacing: 0.12em;
+  color: var(--color-cream-50, #fcfaf5);
+}
+
+.dam-public-menu__brand-text small {
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-gold-400, #d8b566);
+}
+
+.dam-public-menu__header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.dam-public-menu__table-badge {
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(216, 181, 102, 0.16);
+  border: 1px solid rgba(216, 181, 102, 0.45);
+  color: var(--color-gold-300, #ebd193);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.dam-public-menu__back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 40px;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(216, 181, 102, 0.42);
+  color: var(--color-gold-300, #ebd193);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background-color 0.22s ease, color 0.22s ease;
+}
+
+.dam-public-menu__back-link:hover {
+  background-color: var(--color-gold-400, #d8b566);
+  color: var(--color-green-950, #081810);
+}
+
+.dam-public-menu__main {
+  flex: 1;
+}
+
+.dam-public-menu__main .dam-menu {
+  padding-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.dam-public-menu__footer {
+  background-color: var(--color-green-950, #081810);
+  color: rgba(247, 242, 231, 0.78);
+  border-top: 1px solid rgba(216, 181, 102, 0.25);
+  padding-block: 1.75rem;
+}
+
+.dam-public-menu__footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.85rem;
+}
+
+.dam-public-menu__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+}
+
+.dam-public-menu__meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.dam-public-menu__meta svg {
+  color: var(--color-gold-400, #d8b566);
+}
+
+.dam-public-menu__copy {
+  color: var(--color-gold-300, #ebd193);
+  font-size: 0.8rem;
+}
+
+@media (max-width: 540px) {
+  .dam-public-menu__brand-text strong {
+    font-size: 1.05rem;
+  }
+
+  .dam-public-menu__back-link {
+    padding: 0.4rem 0.85rem;
+    font-size: 0.68rem;
+  }
+}

@@ -187,11 +187,36 @@
   color: rgba(247, 242, 231, 0.64);
 }
 
+.dam-footer__bottom-meta {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem 1.25rem;
+}
+
 .dam-footer__origin {
   font-size: 0.74rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--color-gold-400, #d8b566);
+}
+
+.dam-footer__admin-link {
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(247, 242, 231, 0.76);
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid rgba(216, 181, 102, 0.32);
+  transition: color 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+}
+
+.dam-footer__admin-link:hover {
+  color: var(--color-green-950, #081810);
+  background-color: var(--color-gold-400, #d8b566);
+  border-color: var(--color-gold-400, #d8b566);
 }
 
 /* Tablet & Mobile Responsive */

@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { Clock, Mail, MapPin, Phone } from 'lucide-react';
 import './Footer.css';
 
@@ -164,7 +165,12 @@ export function Footer() {
 
         <div className="dam-footer__bottom">
           <p>© 2026 DAR AL MAGHRIB. All Rights Reserved.</p>
-          <span className="dam-footer__origin">Ben Slimane · Morocco</span>
+          <div className="dam-footer__bottom-meta">
+            <span className="dam-footer__origin">Ben Slimane · Morocco</span>
+            <Link to="/admin" className="dam-footer__admin-link">
+              Admin · QR Menu
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

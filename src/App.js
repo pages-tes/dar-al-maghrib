@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { Hero } from './components/Hero/Hero';
 import { About } from './components/About/About';
 import { PopularDishes } from './components/PopularDishes/PopularDishes';
@@ -7,8 +8,10 @@ import { Gallery } from './components/Gallery/Gallery';
 import { Contact } from './components/Contact/Contact';
 import { Footer } from './components/Footer/Footer';
 import { ReservationModal } from './components/ReservationModal/ReservationModal';
+import { PublicMenuPage } from './components/PublicMenuPage/PublicMenuPage';
+import { AdminDashboard } from './components/AdminDashboard/AdminDashboard';
 
-export function App() {
+function HomePage() {
   const [isReservationOpen, setIsReservationOpen] = useState(false);
 
   const openReservation = () => setIsReservationOpen(true);
@@ -32,6 +35,22 @@ export function App() {
         onClose={closeReservation}
       />
     </div>
+  );
+}
+
+export function App() {
+  return (
+    <BrowserRouter
+      future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
+    >
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/menu" element={<PublicMenuPage />} />
+        <Route path="/admin" element={<AdminDashboard />} />
+        <Route path="/admin/qr-menu" element={<AdminDashboard />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 

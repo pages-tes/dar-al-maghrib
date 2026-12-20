@@ -1,0 +1,419 @@
+/* ==========================================================================
+   DAR AL MAGHRIB — Admin QR Code Menu Section (Pure CSS)
+   ========================================================================== */
+
+.dam-qr-section__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-bottom: 1.75rem;
+}
+
+.dam-qr-section__eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-gold-600, #a67f2e);
+  margin-bottom: 0.4rem;
+}
+
+.dam-qr-section__title {
+  font-family: var(--font-display, 'Cormorant Garamond', Georgia, serif);
+  font-size: clamp(1.9rem, 3.6vw, 2.7rem);
+  color: var(--color-green-900, #0d2419);
+  margin-bottom: 0.4rem;
+}
+
+.dam-qr-section__subtitle {
+  font-size: 0.96rem;
+  color: var(--color-ink-700, #36493e);
+  max-width: 58ch;
+}
+
+.dam-qr-section__preview-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.65rem 1.35rem;
+  border-radius: 999px;
+  background-color: var(--color-green-900, #0d2419);
+  border: 1px solid rgba(197, 155, 67, 0.5);
+  color: var(--color-gold-300, #ebd193);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: transform 0.22s ease, background-color 0.22s ease;
+}
+
+.dam-qr-section__preview-btn:hover {
+  background-color: var(--color-green-800, #133122);
+  transform: translateY(-2px);
+}
+
+/* Status Banner */
+.dam-qr-alert {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.9rem 1.2rem;
+  border-radius: 12px;
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  animation: fadeUp 0.25s ease;
+}
+
+.dam-qr-alert--success {
+  background-color: #ecfdf3;
+  border: 1px solid #86efac;
+  color: #14532d;
+}
+
+.dam-qr-alert--error {
+  background-color: #fef3f2;
+  border: 1px solid #fda29b;
+  color: #912018;
+}
+
+.dam-qr-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+/* QR Preview Card */
+.dam-qr-preview-card {
+  background: linear-gradient(
+    155deg,
+    var(--color-green-900, #0d2419),
+    var(--color-green-950, #081810)
+  );
+  border-radius: 20px;
+  padding: 1.25rem;
+  border: 1px solid rgba(216, 181, 102, 0.45);
+  box-shadow: 0 24px 54px rgba(8, 24, 16, 0.2);
+}
+
+.dam-qr-preview-card__inner {
+  border: 1px solid rgba(216, 181, 102, 0.35);
+  border-radius: 14px;
+  padding: clamp(1.5rem, 3.5vw, 2.25rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.5rem;
+}
+
+.dam-qr-preview-card__brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.dam-qr-preview-card__logo {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  border: 1px solid rgba(216, 181, 102, 0.55);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.dam-qr-preview-card__name {
+  font-family: var(--font-display, 'Cormorant Garamond', Georgia, serif);
+  font-size: 1.75rem;
+  letter-spacing: 0.1em;
+  color: var(--color-cream-50, #fcfaf5);
+  margin-bottom: 0.15rem;
+}
+
+.dam-qr-preview-card__tagline {
+  font-family: var(--font-display, 'Cormorant Garamond', Georgia, serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--color-gold-300, #ebd193);
+}
+
+.dam-qr-preview-card__frame {
+  padding: 1rem;
+  background-color: #ffffff;
+  border-radius: 16px;
+  border: 2px solid var(--color-gold-400, #d8b566);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+}
+
+.dam-qr-preview-card__frame canvas {
+  display: block;
+  max-width: 100%;
+  height: auto !important;
+}
+
+.dam-qr-preview-card__scan-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  max-width: 100%;
+}
+
+.dam-qr-preview-card__scan-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-gold-300, #ebd193);
+}
+
+.dam-qr-preview-card__url {
+  font-size: 0.84rem;
+  color: rgba(247, 242, 231, 0.86);
+  overflow-wrap: anywhere;
+}
+
+/* Right Column Controls */
+.dam-qr-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.dam-qr-panel {
+  background-color: var(--color-white, #ffffff);
+  border-radius: 18px;
+  padding: clamp(1.35rem, 3vw, 1.85rem);
+  border: 1px solid rgba(13, 36, 25, 0.12);
+  box-shadow: 0 10px 26px rgba(8, 24, 16, 0.05);
+}
+
+.dam-qr-panel__title {
+  font-family: var(--font-display, 'Cormorant Garamond', Georgia, serif);
+  font-size: 1.55rem;
+  color: var(--color-green-900, #0d2419);
+  margin-bottom: 0.35rem;
+}
+
+.dam-qr-panel__desc {
+  font-size: 0.9rem;
+  color: var(--color-ink-700, #36493e);
+  margin-bottom: 1.15rem;
+}
+
+.dam-qr-url-box {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  background-color: var(--color-cream-100, #f7f2e7);
+  border: 1px solid rgba(197, 155, 67, 0.4);
+  color: var(--color-green-900, #0d2419);
+  margin-bottom: 1rem;
+}
+
+.dam-qr-url-box svg {
+  flex-shrink: 0;
+  color: var(--color-gold-600, #a67f2e);
+}
+
+.dam-qr-url-box__code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.86rem;
+  overflow-wrap: anywhere;
+}
+
+.dam-qr-localhost-note {
+  font-size: 0.82rem;
+  line-height: 1.55;
+  padding: 0.75rem 0.95rem;
+  border-radius: 10px;
+  background-color: rgba(197, 155, 67, 0.12);
+  border: 1px solid rgba(197, 155, 67, 0.35);
+  color: var(--color-ink-900, #102018);
+  margin-bottom: 1.1rem;
+}
+
+.dam-qr-domain-form label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-green-800, #133122);
+  margin-bottom: 0.45rem;
+}
+
+.dam-qr-domain-form__row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.dam-qr-domain-form__row input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.68rem 0.9rem;
+  border-radius: 8px;
+  border: 1px solid rgba(13, 36, 25, 0.2);
+  font-family: inherit;
+  font-size: 0.88rem;
+  color: var(--color-ink-900, #102018);
+}
+
+.dam-qr-domain-form__row input:focus {
+  outline: none;
+  border-color: var(--color-gold-500, #c59b43);
+  box-shadow: 0 0 0 3px rgba(197, 155, 67, 0.18);
+}
+
+.dam-qr-reset-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  border: 1px solid rgba(13, 36, 25, 0.18);
+  color: var(--color-green-900, #0d2419);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.dam-qr-reset-btn:hover {
+  background-color: var(--color-cream-100, #f7f2e7);
+}
+
+/* Action Buttons Grid */
+.dam-qr-actions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.dam-qr-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 48px;
+  padding: 0.8rem 1.1rem;
+  border-radius: 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-align: center;
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease,
+    background-color 0.22s ease,
+    border-color 0.22s ease;
+}
+
+.dam-qr-action-btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.dam-qr-action-btn--gold {
+  background: linear-gradient(
+    135deg,
+    var(--color-gold-300, #ebd193),
+    var(--color-gold-500, #c59b43)
+  );
+  color: var(--color-green-950, #081810);
+  box-shadow: 0 8px 22px rgba(197, 155, 67, 0.26);
+}
+
+.dam-qr-action-btn--gold:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(197, 155, 67, 0.36);
+}
+
+.dam-qr-action-btn--dark {
+  background-color: var(--color-green-900, #0d2419);
+  color: var(--color-cream-50, #fcfaf5);
+  border: 1px solid var(--color-green-800, #133122);
+}
+
+.dam-qr-action-btn--dark:hover:not(:disabled) {
+  background-color: var(--color-green-800, #133122);
+  transform: translateY(-2px);
+}
+
+.dam-qr-action-btn--outline {
+  background-color: var(--color-cream-50, #fcfaf5);
+  color: var(--color-green-900, #0d2419);
+  border: 1px solid rgba(13, 36, 25, 0.22);
+}
+
+.dam-qr-action-btn--outline:hover:not(:disabled) {
+  border-color: var(--color-gold-500, #c59b43);
+  background-color: var(--color-cream-100, #f7f2e7);
+  transform: translateY(-2px);
+}
+
+.dam-spin {
+  animation: damSpin 0.9s linear infinite;
+}
+
+@keyframes damSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .dam-qr-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .dam-qr-actions-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dam-qr-domain-form__row {
+    flex-wrap: wrap;
+  }
+
+  .dam-qr-domain-form__row input {
+    flex-basis: 100%;
+  }
+}
+
+/* Print Layout — Only print the framed QR Code card cleanly */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  #printable-qr-card,
+  #printable-qr-card * {
+    visibility: visible;
+  }
+
+  #printable-qr-card {
+    position: fixed;
+    inset: 20mm auto auto 50%;
+    transform: translateX(-50%);
+    width: 140mm;
+    box-shadow: none;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

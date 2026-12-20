@@ -1,0 +1,197 @@
+/* ==========================================================================
+   DAR AL MAGHRIB — Admin Dashboard Layout (Pure CSS)
+   ========================================================================== */
+
+.dam-admin {
+  min-height: 100vh;
+  background-color: var(--color-cream-100, #f7f2e7);
+  color: var(--color-ink-900, #102018);
+  display: flex;
+  flex-direction: column;
+}
+
+.dam-admin__topbar {
+  background-color: var(--color-green-950, #081810);
+  color: var(--color-cream-50, #fcfaf5);
+  border-bottom: 1px solid rgba(216, 181, 102, 0.28);
+  padding-block: 1rem;
+}
+
+.dam-admin__topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.dam-admin__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.dam-admin__emblem {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(216, 181, 102, 0.14);
+  border: 1px solid rgba(216, 181, 102, 0.5);
+  color: var(--color-gold-300, #ebd193);
+  display: grid;
+  place-items: center;
+}
+
+.dam-admin__brand strong {
+  display: block;
+  font-family: var(--font-display, 'Cormorant Garamond', Georgia, serif);
+  font-size: 1.35rem;
+  letter-spacing: 0.1em;
+}
+
+.dam-admin__brand small {
+  display: block;
+  font-size: 0.66rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-gold-400, #d8b566);
+}
+
+.dam-admin__home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 40px;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(216, 181, 102, 0.45);
+  color: var(--color-gold-300, #ebd193);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background-color 0.22s ease, color 0.22s ease;
+}
+
+.dam-admin__home-link:hover {
+  background-color: var(--color-gold-400, #d8b566);
+  color: var(--color-green-950, #081810);
+}
+
+.dam-admin__layout {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 2rem;
+  padding-block: 2.25rem 3.5rem;
+  align-items: start;
+}
+
+.dam-admin__sidebar {
+  background-color: var(--color-green-900, #0d2419);
+  border-radius: 18px;
+  padding: 1.25rem;
+  border: 1px solid rgba(216, 181, 102, 0.28);
+  color: var(--color-cream-100, #f7f2e7);
+}
+
+.dam-admin__sidebar-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-gold-400, #d8b566);
+  padding: 0 0.65rem 0.75rem;
+}
+
+.dam-admin__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.dam-admin__nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.75rem 0.9rem;
+  border-radius: 12px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: rgba(247, 242, 231, 0.84);
+  text-align: left;
+  transition: background-color 0.22s ease, color 0.22s ease;
+}
+
+.dam-admin__nav-btn:hover {
+  background-color: rgba(216, 181, 102, 0.12);
+  color: var(--color-gold-300, #ebd193);
+}
+
+.dam-admin__nav-btn.is-active {
+  background: linear-gradient(
+    135deg,
+    var(--color-gold-300, #ebd193),
+    var(--color-gold-500, #c59b43)
+  );
+  color: var(--color-green-950, #081810);
+  font-weight: 600;
+}
+
+.dam-admin-overview__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.75rem;
+}
+
+.dam-admin-stat {
+  background-color: var(--color-white, #ffffff);
+  border-radius: 16px;
+  padding: 1.5rem;
+  border: 1px solid rgba(13, 36, 25, 0.1);
+  box-shadow: 0 8px 22px rgba(8, 24, 16, 0.05);
+}
+
+.dam-admin-stat strong {
+  display: block;
+  font-family: var(--font-display, 'Cormorant Garamond', Georgia, serif);
+  font-size: 2rem;
+  color: var(--color-green-900, #0d2419);
+  margin-bottom: 0.25rem;
+}
+
+.dam-admin-stat span {
+  font-size: 0.82rem;
+  color: var(--color-ink-700, #36493e);
+}
+
+@media (max-width: 920px) {
+  .dam-admin__layout {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .dam-admin__nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .dam-admin__nav-btn {
+    width: auto;
+    flex: 1 1 180px;
+  }
+
+  .dam-admin-overview__stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  .dam-admin__topbar,
+  .dam-admin__sidebar {
+    display: none !important;
+  }
+}
